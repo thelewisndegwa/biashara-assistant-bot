@@ -1,0 +1,26 @@
+🏗️ BIASHARA ASSISTANT — TECHNOLOGY STACK RECOMMENDATIONS
+
+Backend (API)
+- Runtime: Node.js 20+ with TypeScript
+- Framework: Express.js or Fastify (lightweight, fast)
+- Database: PostgreSQL (multi-tenant, research queries)
+- ORM: Prisma (type-safe, migrations)
+- WhatsApp API: Meta WhatsApp Cloud API (official)
+- AI/LLM: OpenAI API or Anthropic Claude (intent detection, language detection)
+- Job Queue: BullMQ with Redis (reminders, scheduled tasks)
+- Logging: Winston + structured JSON logs
+- Auth: JWT for dashboards
+
+Frontend (Admin Dashboards)
+- Framework: Next.js 14+ (App Router) or Remix
+- UI Library: shadcn/ui + Tailwind CSS
+- State: React Query (TanStack Query) for server state
+- Charts: Recharts or Chart.js
+- Real-time: WebSockets (optional) or polling
+
+Infrastructure
+- Monorepo: Turborepo or Nx
+- Package Manager: pnpm
+- CI/CD: GitHub Actions
+- Hosting: Railway, Render, or AWS
+- Database Hosting: Supabase, Neon, or AWS RDS

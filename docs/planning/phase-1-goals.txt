@@ -1,0 +1,429 @@
+🧱 PHASE 1 — FOUNDATION (WITH YOUR FINAL CONTEXT)
+Phase 1 Goal (Very Important)
+Build a reliable, trustable WhatsApp front desk that businesses can use daily — and that generates real research-grade data.
+Not growth hacks.
+Not power-user features.
+Core operations + trust + visibility.
+
+1️⃣ WHAT PHASE 1 MUST DELIVER (Non-Negotiable)
+By the end of Phase 1:
+A salon, clinic, school, etc. can:
+
+
+Use their own WhatsApp number
+
+
+Get instant AI replies
+
+
+Get WhatsApp alerts on personal number when needed
+
+
+Reply manually without conflict
+
+
+Resume AI explicitly
+
+
+View everything in a dashboard
+
+
+You can:
+
+
+See all businesses from a master dashboard
+
+
+Export clean logs for research
+
+
+If it doesn’t support this → it’s not Phase 1.
+
+2️⃣ PHASE 1 FEATURES — EXACT LIST
+A. Multi-Tenant Core (Foundation)
+This comes first. Everything depends on it.
+Includes
+Business table
+
+
+Industry type per business
+
+
+Business WhatsApp number (AI number)
+
+
+Owner personal WhatsApp number (notification number)
+
+
+Language preference
+
+
+Consent for research
+
+
+Status (active / paused)
+
+
+Outcome
+✔ Every business is isolated
+✔ You can scale without rewrites
+
+B. WhatsApp Integration (Per Business)
+Core communication layer
+Includes
+WhatsApp Cloud API webhook
+
+
+Inbound message handling
+
+
+Outbound message sending
+
+
+Message normalization
+
+
+Template support (for reminders only)
+
+
+Rules
+One WhatsApp number = one business
+
+
+No shared numbers
+
+
+No fake “AI account”
+
+
+
+C. Conversation Engine (Industry-Aware)
+This is the heart of Phase 1
+Includes
+Session memory per user
+
+
+State machine
+
+
+Language detection (EN / SW)
+
+
+Intent detection (basic)
+
+
+One-question-at-a-time logic
+
+
+Supported industries in Phase 1
+Salon / Barbershop
+
+
+Clinic
+
+
+Real Estate
+
+
+School
+
+
+Hotel
+
+
+Church
+
+
+Each with:
+One clean default flow (like the ones you wrote)
+
+
+
+D. Human Escalation (WhatsApp-First)
+This is NOT optional. This is the trust layer.
+Includes
+Escalation triggers:
+
+
+User asks for human
+
+
+Industry rule
+
+
+AI confidence low
+
+
+AI pause
+
+
+Message to customer:
+
+ “I’m connecting you to someone now.”
+
+
+WhatsApp alert to owner personal number
+
+
+Detection of manual reply
+
+
+AI stays silent during human takeover
+
+
+
+E. AI Resume Logic (Explicit Only)
+No guessing. No magic.
+Includes
+/resume command (business WhatsApp OR personal WhatsApp)
+
+
+Dashboard “Resume AI” button
+
+
+AI only resumes on command
+
+
+No auto-resume in Phase 1
+
+
+
+F. Reminders (One-to-One Only)
+Premium but safe
+Includes
+Appointment reminders (salon, clinic)
+
+
+Opt-in required
+
+
+Scheduled via system job
+
+
+WhatsApp template messages
+
+
+Excludes
+Broadcasts
+
+
+Campaigns
+
+
+Promotions
+
+
+
+G. Business Dashboard (Tenant View)
+Visibility, not urgency
+Includes
+Conversations list
+
+
+Escalation status
+
+
+Appointments / inquiries
+
+
+Resume / pause AI
+
+
+Edit services & prices
+
+
+View basic metrics
+
+
+Explicitly NOT for
+Real-time alerts
+
+
+Daily operations pressure
+
+
+
+H. Master Dashboard (Your View)
+Platform control + research
+Includes
+All businesses
+
+
+Filter by industry
+
+
+Escalation rates
+
+
+Message volumes
+
+
+Error monitoring
+
+
+Log access
+
+
+Export anonymized data
+
+
+
+I. Logging System (Research-Grade)
+This is a Phase 1 differentiator
+Includes
+Message logs (in/out)
+
+
+State transitions
+
+
+Actions (booked, escalated, etc.)
+
+
+AI decisions
+
+
+System errors
+
+
+Timestamped, structured, anonymized
+
+
+This enables
+✔ Your research
+✔ Debugging
+✔ Future analytics
+
+J. Setup / Onboarding Form
+How businesses enter the system
+Includes
+Business info
+
+
+Industry
+
+
+WhatsApp numbers (business + personal)
+
+
+Services & prices
+
+
+Hours
+
+
+Language
+
+
+Consent flag
+
+
+Form → auto-provision business → go live.
+
+3️⃣ WHAT IS EXPLICITLY OUT OF PHASE 1
+This is just as important.
+❌ Custom scripts
+❌ Custom broadcasts
+❌ Scheduled announcements
+❌ Contact importing
+❌ Payment automation
+❌ Multi-staff routing
+❌ CRM features
+❌ AI “smart suggestions”
+❌ Auto-resume logic
+These are Phase 2+.
+If you add them now, you slow everything down.
+
+4️⃣ PHASE 1 BUILD ORDER (DO THIS IN THIS ORDER)
+Week 1–2: Core Infrastructure
+Multi-tenant DB schema
+
+
+WhatsApp webhook
+
+
+Message send/receive
+
+
+Central logger
+
+
+
+Week 3: Conversation Engine
+Session store
+
+
+State machine
+
+
+Language + intent detection
+
+
+Industry flows (basic)
+
+
+
+Week 4: Escalation & Control
+Escalation triggers
+
+
+Personal WhatsApp notifications
+
+
+Human takeover detection
+
+
+/resume command
+
+
+
+Week 5: Dashboards
+Business dashboard
+
+
+Master dashboard
+
+
+Role-based access
+
+
+
+Week 6: Reminders + Polish
+Reminder jobs
+
+
+Template approval
+
+
+Error handling
+
+
+Research export script
+
+
+
+🧠 Phase 1 Mental Model (Burn This In)
+AI answers fast
+Humans handle trust
+WhatsApp handles urgency
+Dashboards handle visibility
+Logs handle learning
+If Phase 1 does just this, you win.
+
+🚀 What Phase 1 Gives You
+Paying customers
+
+
+Real usage data
+
+
+Research material
+
+
+Strong trust story
+
+
+Clear upgrade path
+
+
+This is founder-grade execution, not experimentation.

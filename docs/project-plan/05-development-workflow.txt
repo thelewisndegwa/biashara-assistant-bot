@@ -1,0 +1,142 @@
+📅 BIASHARA ASSISTANT — DEVELOPMENT WORKFLOW (6-WEEK PLAN)
+
+WEEK 1-2: FOUNDATION
+1. Set up monorepo (Turborepo)
+   - Initialize workspace
+   - Configure pnpm workspaces
+   - Set up Turborepo config
+
+2. Initialize Prisma schema
+   - Create schema.prisma with all models
+   - Set up database connection
+   - Create initial migration
+
+3. Set up database (PostgreSQL)
+   - Create database instance (Supabase/Neon)
+   - Run migrations
+   - Set up connection pooling
+
+4. Create basic Express/Fastify server
+   - Set up TypeScript
+   - Configure middleware (CORS, body parser, etc.)
+   - Health check endpoint
+
+5. WhatsApp webhook endpoint (echo test)
+   - Set up webhook route
+   - Verify webhook signature
+   - Echo received messages
+
+6. Central logger setup
+   - Configure Winston
+   - Structured JSON logging
+   - Log levels and formatting
+
+WEEK 3: CONVERSATION ENGINE
+1. Session store (Redis)
+   - Redis client setup
+   - Session CRUD operations
+   - TTL management
+
+2. State machine implementation
+   - Define states (IDLE, AWAITING_SERVICE, etc.)
+   - State transition logic
+   - State validation
+
+3. Basic conversation flow
+   - IDLE → AWAITING_SERVICE → AWAITING_TIME → etc.
+   - State persistence
+   - State recovery
+
+4. Language detection (AI + fallback)
+   - OpenAI API integration
+   - Fallback to rule-based detection
+   - Language persistence
+
+5. Intent detection (AI + fallback)
+   - Intent classification
+   - Confidence scoring
+   - Fallback to keyword matching
+
+WEEK 4: INDUSTRY FLOWS
+1. Base flow abstract class
+   - Common flow methods
+   - State management hooks
+   - Response building
+
+2. Implement Salon flow (booking)
+   - Service selection
+   - Time slot selection
+   - Booking confirmation
+   - Payment instructions
+
+3. Implement Clinic flow (scheduling)
+   - Service selection
+   - Time selection
+   - Information collection
+   - Staff confirmation
+
+4. Implement Real Estate flow (lead qualification)
+   - Location selection
+   - Budget collection
+   - Viewing time selection
+   - Agent handoff
+
+5. Test each flow end-to-end
+   - Unit tests per flow
+   - Integration tests
+   - Manual testing
+
+WEEK 5: ESCALATION & CONTROL
+1. Escalation rules engine
+   - Trigger conditions
+   - Rule evaluation
+   - Escalation decision
+
+2. WhatsApp notifications to owner
+   - Owner notification service
+   - Message templates
+   - Delivery tracking
+
+3. Human takeover detection
+   - Manual reply detection
+   - AI pause logic
+   - State management
+
+4. /resume command handler
+   - Command parsing
+   - Resume logic
+   - State restoration
+
+5. Dashboard API endpoints
+   - Business CRUD
+   - Conversation endpoints
+   - Escalation endpoints
+   - Metrics endpoints
+
+WEEK 6: DASHBOARDS & POLISH
+1. Business dashboard UI
+   - Conversation list
+   - Escalation view
+   - Settings page
+   - Resume/pause controls
+
+2. Master dashboard UI
+   - Business overview
+   - Metrics dashboard
+   - Research export
+   - System monitoring
+
+3. Reminder job system
+   - Job scheduler (BullMQ)
+   - Reminder logic
+   - Template message sending
+
+4. Error handling & monitoring
+   - Error boundaries
+   - Sentry integration
+   - Error logging
+
+5. Research export script
+   - Data anonymization
+   - CSV/JSON export
+   - Privacy compliance

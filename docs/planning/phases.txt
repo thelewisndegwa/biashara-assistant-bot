@@ -1,0 +1,43 @@
+Phase 1 (Must Have)
+Core flows
+
+
+Escalation
+
+
+Reminders
+
+
+Dashboard
+
+
+Logs
+
+
+Phase 2 (Power Features)
+Custom scripts
+
+
+Scheduled messages
+
+
+Approved blasts
+
+
+Contact tagging
+
+
+Phase 3 (Advanced)
+Segmented campaigns
+
+
+Multi-staff notifications
+
+
+AI-suggested scripts
+
+
+Analytics-driven messaging
+
+
+

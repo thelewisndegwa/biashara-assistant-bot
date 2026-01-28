@@ -1,0 +1,206 @@
+📊 BIASHARA ASSISTANT — DATABASE SCHEMA (PRISMA)
+
+// Core Multi-Tenant Tables
+
+model Business {
+  id                String   @id @default(cuid())
+  name              String
+  industryType      IndustryType
+  whatsappNumber    String   @unique  // Business WhatsApp (AI number)
+  ownerWhatsapp     String   // Owner personal WhatsApp (notifications)
+  language          Language @default(EN)
+  status            Status   @default(ACTIVE)
+  consentResearch   Boolean  @default(false)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  
+  // Relations
+  services          Service[]
+  conversations     Conversation[]
+  bookings          Booking[]
+  logs              MessageLog[]
+  
+  @@index([whatsappNumber])
+  @@index([industryType])
+}
+
+model Service {
+  id          String   @id @default(cuid())
+  businessId  String
+  name        String
+  price       Float?
+  duration    Int?    // minutes
+  industryType IndustryType
+  
+  business    Business @relation(fields: [businessId], references: [id])
+  
+  @@index([businessId])
+}
+
+model Conversation {
+  id              String   @id @default(cuid())
+  businessId      String
+  customerPhone   String   // Hashed in logs
+  currentState    ConversationState
+  language        Language
+  industryType    IndustryType
+  isHumanActive   Boolean  @default(false)
+  isPaused        Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  business        Business @relation(fields: [businessId], references: [id])
+  messages        Message[]
+  stateTransitions ConversationStateEvent[]
+  actions         ActionEvent[]
+  
+  @@index([businessId])
+  @@index([customerPhone])
+  @@index([currentState])
+}
+
+model Message {
+  id              String   @id @default(cuid())
+  conversationId  String
+  direction       MessageDirection
+  text            String
+  timestamp       DateTime @default(now())
+  
+  conversation    Conversation @relation(fields: [conversationId], references: [id])
+  
+  @@index([conversationId])
+  @@index([timestamp])
+}
+
+// Research-Grade Logging Tables
+
+model MessageLog {
+  id              String   @id @default(cuid())
+  businessId      String
+  conversationId  String?
+  direction       MessageDirection
+  language        Language?
+  rawText         String
+  intentDetected  String?
+  confidenceScore Float?
+  timestamp       DateTime @default(now())
+  
+  business        Business @relation(fields: [businessId], references: [id])
+  
+  @@index([businessId])
+  @@index([timestamp])
+  @@index([intentDetected])
+}
+
+model ConversationStateEvent {
+  id              String   @id @default(cuid())
+  conversationId  String
+  previousState   ConversationState
+  newState        ConversationState
+  trigger         String   // "user_message" | "system" | "escalation"
+  timestamp       DateTime @default(now())
+  
+  conversation    Conversation @relation(fields: [conversationId], references: [id])
+  
+  @@index([conversationId])
+  @@index([timestamp])
+}
+
+model ActionEvent {
+  id              String   @id @default(cuid())
+  businessId      String
+  conversationId  String?
+  actionType      ActionType
+  metadata        Json     // Flexible: { service, time, amount, etc }
+  timestamp       DateTime @default(now())
+  
+  @@index([businessId])
+  @@index([actionType])
+  @@index([timestamp])
+}
+
+model AIEvent {
+  id              String   @id @default(cuid())
+  conversationId  String
+  aiTask          String   // "intent" | "language" | "phrasing"
+  inputSummary    String
+  output          String
+  confidence      Float?
+  fallbackUsed    Boolean  @default(false)
+  timestamp       DateTime @default(now())
+  
+  @@index([conversationId])
+  @@index([aiTask])
+  @@index([timestamp])
+}
+
+model Booking {
+  id              String   @id @default(cuid())
+  businessId      String
+  conversationId  String?
+  serviceId       String?
+  customerPhone   String   // Hashed
+  scheduledTime   DateTime
+  status          BookingStatus @default(PENDING)
+  reminderSent    Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  
+  business        Business @relation(fields: [businessId], references: [id])
+  
+  @@index([businessId])
+  @@index([scheduledTime])
+  @@index([status])
+}
+
+// Enums
+
+enum IndustryType {
+  SALON
+  CLINIC
+  REAL_ESTATE
+  SCHOOL
+  HOTEL
+  CHURCH
+}
+
+enum Language {
+  EN
+  SW
+}
+
+enum Status {
+  ACTIVE
+  PAUSED
+  INACTIVE
+}
+
+enum ConversationState {
+  IDLE
+  AWAITING_SERVICE
+  AWAITING_TIME
+  AWAITING_CONFIRMATION
+  COLLECTING_INFO
+  HUMAN_REQUIRED
+  COMPLETED
+}
+
+enum MessageDirection {
+  INBOUND
+  OUTBOUND
+}
+
+enum ActionType {
+  BOOKING_CREATED
+  INQUIRY_SUBMITTED
+  HUMAN_HANDOFF_TRIGGERED
+  REMINDER_OPTED_IN
+  BOOKING_CANCELLED
+  ESCALATION_TRIGGERED
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}

@@ -1,0 +1,86 @@
+🔌 BIASHARA ASSISTANT — API DESIGN HIGHLIGHTS
+
+WHATSAPP WEBHOOK
+POST /webhook/whatsapp
+- Receives Meta webhook events
+- Validates signature
+- Routes to conversation engine
+- Returns 200 OK immediately (async processing)
+
+Request Body:
+{
+  "object": "whatsapp_business_account",
+  "entry": [{
+    "changes": [{
+      "value": {
+        "messaging_product": "whatsapp",
+        "metadata": {
+          "phone_number_id": "...",
+          "display_phone_number": "..."
+        },
+        "messages": [{
+          "from": "254712345678",
+          "id": "wamid.xxx",
+          "timestamp": "1234567890",
+          "text": {
+            "body": "Hello"
+          },
+          "type": "text"
+        }]
+      }
+    }]
+  }]
+}
+
+BUSINESS API
+GET    /api/businesses/:id
+PUT    /api/businesses/:id
+POST   /api/businesses/:id/resume
+POST   /api/businesses/:id/pause
+GET    /api/businesses/:id/conversations
+GET    /api/businesses/:id/metrics
+
+CONVERSATION API
+GET    /api/conversations?businessId=xxx&status=active
+GET    /api/conversations/:id
+GET    /api/conversations/:id/messages
+POST   /api/conversations/:id/resume
+POST   /api/conversations/:id/escalate
+
+BOOKING API
+GET    /api/bookings?businessId=xxx&status=pending
+GET    /api/bookings/:id
+POST   /api/bookings/:id/confirm
+POST   /api/bookings/:id/cancel
+
+ADMIN API (Master Dashboard)
+GET    /api/admin/businesses?industry=salon&status=active
+GET    /api/admin/metrics?startDate=xxx&endDate=xxx
+GET    /api/admin/escalations?businessId=xxx
+GET    /api/admin/research/export?format=csv&anonymize=true
+
+AUTHENTICATION
+POST   /api/auth/login
+POST   /api/auth/logout
+GET    /api/auth/me
+
+All authenticated endpoints require:
+Authorization: Bearer <jwt_token>
+
+RESPONSE FORMATS
+Success:
+{
+  "success": true,
+  "data": { ... },
+  "meta": { ... }
+}
+
+Error:
+{
+  "success": false,
+  "error": {
+    "code": "ERROR_CODE",
+    "message": "Human-readable message",
+    "details": { ... }
+  }
+}

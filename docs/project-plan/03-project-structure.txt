@@ -1,0 +1,176 @@
+📁 BIASHARA ASSISTANT — ENHANCED PROJECT STRUCTURE
+
+biashara-assistant-bot/
+│
+├── apps/
+│   ├── api/                          # Backend API
+│   │   ├── src/
+│   │   │   ├── index.ts              # Entry point
+│   │   │   ├── server.ts             # Express/Fastify setup
+│   │   │   │
+│   │   │   ├── routes/               # API routes
+│   │   │   │   ├── webhook.ts        # WhatsApp webhook
+│   │   │   │   ├── businesses.ts     # Business CRUD
+│   │   │   │   ├── conversations.ts  # Conversation endpoints
+│   │   │   │   └── admin.ts          # Master dashboard API
+│   │   │   │
+│   │   │   ├── whatsapp/             # WhatsApp integration
+│   │   │   │   ├── webhook.handler.ts
+│   │   │   │   ├── message.parser.ts
+│   │   │   │   ├── message.sender.ts
+│   │   │   │   └── templates.ts
+│   │   │   │
+│   │   │   ├── conversations/        # Conversation engine
+│   │   │   │   ├── engine.ts         # Main orchestrator
+│   │   │   │   ├── session.store.ts  # Redis/DB session storage
+│   │   │   │   ├── state.machine.ts  # State transitions
+│   │   │   │   └── response.builder.ts
+│   │   │   │
+│   │   │   ├── flows/                # Industry-specific flows
+│   │   │   │   ├── base.flow.ts      # Abstract base class
+│   │   │   │   ├── salon.flow.ts
+│   │   │   │   ├── clinic.flow.ts
+│   │   │   │   ├── realEstate.flow.ts
+│   │   │   │   ├── school.flow.ts
+│   │   │   │   ├── hotel.flow.ts
+│   │   │   │   └── church.flow.ts
+│   │   │   │
+│   │   │   ├── escalation/           # Trust layer
+│   │   │   │   ├── rules.ts          # Escalation triggers
+│   │   │   │   ├── service.ts        # Escalation logic
+│   │   │   │   ├── takeover.detector.ts
+│   │   │   │   └── resume.handler.ts
+│   │   │   │
+│   │   │   ├── notifications/        # Owner notifications
+│   │   │   │   ├── whatsapp.notifier.ts
+│   │   │   │   ├── templates.ts
+│   │   │   │   └── scheduler.ts      # Daily/weekly summaries
+│   │   │   │
+│   │   │   ├── bookings/             # Appointment management
+│   │   │   │   ├── service.ts
+│   │   │   │   ├── availability.ts
+│   │   │   │   └── reminder.service.ts
+│   │   │   │
+│   │   │   ├── services/             # Domain services
+│   │   │   │   ├── business.service.ts
+│   │   │   │   ├── conversation.service.ts
+│   │   │   │   └── tenant.resolver.ts  # Multi-tenant resolver
+│   │   │   │
+│   │   │   ├── jobs/                 # Background jobs
+│   │   │   │   ├── reminders.job.ts
+│   │   │   │   └── summaries.job.ts
+│   │   │   │
+│   │   │   ├── middleware/
+│   │   │   │   ├── auth.ts
+│   │   │   │   ├── tenant.ts         # Tenant isolation
+│   │   │   │   ├── logger.ts         # Request logging
+│   │   │   │   └── error.handler.ts
+│   │   │   │
+│   │   │   ├── lib/
+│   │   │   │   ├── prisma.ts         # Prisma client
+│   │   │   │   ├── redis.ts          # Redis client
+│   │   │   │   ├── whatsapp.client.ts
+│   │   │   │   ├── ai.client.ts      # OpenAI/Anthropic
+│   │   │   │   ├── logger.ts         # Central logger
+│   │   │   │   └── env.ts            # Environment validation
+│   │   │   │
+│   │   │   └── types/
+│   │   │       └── index.ts
+│   │   │
+│   │   ├── package.json
+│   │   └── tsconfig.json
+│   │
+│   └── admin/                        # Dashboard frontend
+│       ├── src/
+│       │   ├── app/                  # Next.js App Router
+│       │   │   ├── layout.tsx
+│       │   │   ├── (tenant)/        # Business dashboard routes
+│       │   │   │   ├── dashboard/
+│       │   │   │   ├── conversations/
+│       │   │   │   ├── appointments/
+│       │   │   │   ├── escalations/
+│       │   │   │   ├── settings/
+│       │   │   │   └── logs/
+│       │   │   └── (master)/        # Master dashboard routes
+│       │   │       ├── businesses/
+│       │   │       ├── metrics/
+│       │   │       ├── escalations/
+│       │   │       └── research/
+│       │   │
+│       │   ├── components/
+│       │   │   ├── ui/               # shadcn components
+│       │   │   ├── Layout.tsx
+│       │   │   ├── ConversationList.tsx
+│       │   │   ├── EscalationCard.tsx
+│       │   │   └── MetricsChart.tsx
+│       │   │
+│       │   ├── lib/
+│       │   │   ├── api.client.ts
+│       │   │   └── auth.ts
+│       │   │
+│       │   └── hooks/
+│       │       ├── useConversations.ts
+│       │       └── useBusiness.ts
+│       │
+│       ├── package.json
+│       └── next.config.js
+│
+├── packages/
+│   ├── core/                         # Shared business logic
+│   │   ├── src/
+│   │   │   ├── intents/
+│   │   │   │   └── detector.ts
+│   │   │   ├── language/
+│   │   │   │   └── detector.ts
+│   │   │   ├── validation/
+│   │   │   │   └── booking.rules.ts
+│   │   │   └── constants.ts
+│   │   └── package.json
+│   │
+│   ├── ai/                           # AI utilities
+│   │   ├── src/
+│   │   │   ├── intent.ai.ts
+│   │   │   ├── language.ai.ts
+│   │   │   └── prompts.ts
+│   │   └── package.json
+│   │
+│   ├── config/                       # Industry configs
+│   │   ├── src/
+│   │   │   ├── industries/
+│   │   │   │   ├── index.ts
+│   │   │   │   ├── salon.config.ts
+│   │   │   │   ├── clinic.config.ts
+│   │   │   │   └── ...
+│   │   │   └── features.ts
+│   │   └── package.json
+│   │
+│   ├── database/                     # Prisma schema & client
+│   │   ├── prisma/
+│   │   │   ├── schema.prisma
+│   │   │   └── migrations/
+│   │   └── package.json
+│   │
+│   └── utils/                        # Shared utilities
+│       ├── src/
+│       │   ├── logger.ts
+│       │   ├── hash.ts
+│       │   └── date.ts
+│       └── package.json
+│
+├── scripts/
+│   ├── export-logs.ts               # Research data export
+│   ├── seed-demo.ts                # Demo data
+│   └── cleanup.ts                  # Maintenance
+│
+├── docs/
+│   ├── architecture.md
+│   ├── api.md
+│   ├── deployment.md
+│   └── research-methodology.md
+│
+├── .env.example
+├── .gitignore
+├── package.json                    # Root workspace
+├── pnpm-workspace.yaml
+├── turbo.json                      # Turborepo config
+└── README.md

@@ -1,0 +1,90 @@
+🧪 BIASHARA ASSISTANT — TESTING STRATEGY
+
+UNIT TESTS
+Target: Individual functions and classes
+
+- Industry flows
+  * State transitions
+  * Response generation
+  * Validation logic
+
+- State machine
+  * Valid transitions
+  * Invalid transitions
+  * State persistence
+
+- Escalation rules
+  * Trigger conditions
+  * Rule evaluation
+  * Escalation decisions
+
+- Validation logic
+  * Booking rules
+  * Time slot validation
+  * Service validation
+
+Tools: Jest, Vitest
+Coverage Target: 80%+
+
+INTEGRATION TESTS
+Target: Component interactions
+
+- WhatsApp webhook → conversation → response
+  * Message received
+  * Conversation created/updated
+  * Response sent
+
+- Escalation flow
+  * Trigger → notification → resume
+  * Owner notified
+  * AI paused/resumed
+
+- Booking creation → reminder scheduling
+  * Booking saved
+  * Reminder job queued
+  * Reminder sent
+
+- Multi-tenant isolation
+  * Business A cannot access Business B data
+  * Tenant resolver works correctly
+
+Tools: Jest, Supertest
+Database: Test database (separate from dev/prod)
+
+E2E TESTS
+Target: Full user journeys
+
+- Full conversation flows per industry
+  * Salon: booking complete flow
+  * Clinic: scheduling flow
+  * Real Estate: lead qualification flow
+  * School: inquiry flow
+  * Hotel: request flow
+  * Church: information flow
+
+- Human takeover scenarios
+  * Escalation triggered
+  * Owner replies manually
+  * AI resumes correctly
+
+- Error scenarios
+  * Invalid input handling
+  * AI failure fallback
+  * Network errors
+
+Tools: Playwright, Cypress
+Environment: Staging environment
+
+TEST DATA
+- Seed scripts for test data
+- Factory functions for test objects
+- Mock WhatsApp API responses
+- Mock AI API responses
+
+TESTING BEST PRACTICES
+- Test isolation (each test independent)
+- Clean up after tests
+- Use test database
+- Mock external services
+- Test error paths
+- Test edge cases

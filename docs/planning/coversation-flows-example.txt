@@ -1,0 +1,68 @@
+
+1) Salon 💇 (Default Booking Flow)
+Customer: Hi, are you available tomorrow?
+Bot: Yes — 2:00pm, 3:00pm, or 4:00pm. Which works?
+Customer: 3:00pm
+Bot: Great. A haircut is KES 500. Please pay via M-Pesa Buy Goods.
+Bot: Till Number: 123456
+Bot: ✅ Booked: Tomorrow at 3:00pm • Haircut • KES 500
+Bot (next day): ⏰ Reminder: Your appointment is today at 3:00pm. See you soon!
+
+2) Clinic 🏥 (No Diagnosis – Scheduling Only)
+Patient: Hi, I need to see a doctor.
+Bot: Sure — what service do you need?
+(Consultation / Lab / Dental)
+Patient: Consultation
+Bot: Available times: 10:30am or 2:00pm. Which do you prefer?
+Patient: 2:00pm
+Bot: Got it. Please share your full name and NHIF/insurance (if any).
+Bot: A staff member will confirm your appointment shortly.
+
+3) Real Estate 🏘️ (Lead Qualification)
+Lead: I’m looking for a 2-bedroom.
+Bot: Great — which location do you prefer?
+Lead: Kilimani
+Bot: What’s your budget range?
+Lead: Up to 60k
+Bot: When would you like to view?
+(Sat 11:00am / Sat 2:00pm / Sun 1:00pm)
+Bot: Thanks! An agent will contact you to confirm the viewing.
+
+4) School 🎓 (Structured Inquiry – Not Booking)
+Parent: Hi, I want to join Form 1.
+Bot: Great — which term are you applying for?
+Parent: Term 2
+Bot: Requirements:
+Birth certificate
+KCPE result slip
+2 passport photos
+Bot: Fees range: KES X–Y (depending on program).
+Would you like the full fee structure PDF?
+Bot: Please share the student’s name and KCPE marks so we can guide the next steps.
+Bot: A staff member can also call you if you prefer.
+
+5) Hotel 🏨 (Request → Staff Confirmation)
+Guest: Do you have rooms this weekend?
+Bot: Yes — what dates and how many guests?
+Guest: Friday–Sunday, 2 adults
+Bot: Available options:
+Standard: KES X / night
+Deluxe: KES Y / night
+Which do you prefer?
+Guest: Deluxe
+Bot: Thank you. Please share your name and phone number.
+A staff member will confirm availability and send payment details.
+
+6) Church ⛪ (Information + Engagement)
+Member: What time is service?
+Bot: Sunday services: 8:00am & 10:30am
+Midweek service: Wednesday at 6:00pm
+Member: Any youth events?
+Bot: Youth fellowship: Saturday at 3:00pm
+Would you like the weekly schedule?
+Member: Yes
+Bot: Here it is. Would you like to join a department or volunteer?
+
+
+
+

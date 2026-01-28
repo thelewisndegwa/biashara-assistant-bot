@@ -1,0 +1,66 @@
+🏛️ BIASHARA ASSISTANT — KEY ARCHITECTURAL DECISIONS
+
+1. MONOREPO STRUCTURE
+- Use Turborepo or Nx for build orchestration
+- Shared packages for code reuse
+- Independent deployment of apps
+- Single source of truth for types
+
+2. MULTI-TENANCY
+- Database-level isolation (business_id on all tables)
+- Tenant resolver middleware (resolve business from WhatsApp number)
+- No shared state between businesses
+- Each business has isolated data, configs, and flows
+
+3. STATE MANAGEMENT
+- Redis for conversation sessions (fast, scalable)
+- PostgreSQL for persistence
+- State machine pattern for conversation flows
+- Session TTL: 24 hours (configurable)
+
+4. AI INTEGRATION
+- Constrained AI: only intent detection, language detection, polite phrasing
+- No autonomous decisions (bookings, escalations)
+- Fallback to rule-based logic if AI fails
+- AI confidence thresholds for escalation
+
+5. LOGGING STRATEGY
+- Structured JSON logs (Winston)
+- Separate tables for research (MessageLog, AIEvent, etc.)
+- Async logging (non-blocking)
+- Privacy: hash phone numbers, no PII in research exports
+- Consent flag per business for research participation
+
+6. ESCALATION MODEL
+- WhatsApp-first notifications (owner personal number)
+- Explicit resume only (/resume command)
+- Human takeover detection (manual reply detection)
+- AI stays silent during human control
+- No auto-resume in Phase 1
+
+7. CONVERSATION ENGINE
+- One-question-at-a-time logic
+- State machine enforces flow
+- Industry-specific flows (config-driven)
+- Language detection (EN/SW)
+- Session memory per customer
+
+8. WHATSAPP INTEGRATION
+- Meta Cloud API (official)
+- One WhatsApp number per business
+- No shared AI numbers
+- Template messages for reminders only
+- Webhook signature validation
+
+9. DEPLOYMENT
+- API: Railway/Render (auto-scaling)
+- Database: Supabase/Neon (managed PostgreSQL)
+- Redis: Upstash (serverless Redis)
+- Frontend: Vercel (Next.js optimized)
+- Environment-based config (.env)
+
+10. TESTING STRATEGY
+- Unit tests: flows, state machine, escalation rules
+- Integration tests: webhook → conversation → response
+- E2E tests: full conversation flows per industry
+- Multi-tenant isolation tests

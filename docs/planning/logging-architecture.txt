@@ -1,0 +1,187 @@
+📊 Logging Architecture (Product + Research)
+🎯 Goals
+Your logging system should:
+Capture everything that matters
+Be structured, not text blobs
+Support analysis & export
+Respect user privacy
+Add near-zero friction to the product
+You are logging behavior, not just errors.
+
+1️⃣ What You Should Log (Exactly)
+A. Message-Level Logs (Core for Research)
+Every message in & out
+message_events
+
+Fields:
+id
+timestamp
+business_id
+industry_type
+conversation_id
+direction        // inbound | outbound
+channel          // whatsapp
+language         // en | sw
+raw_text
+intent_detected
+confidence_score // optional (AI)
+
+📌 Research value:
+Trust indicators (language, clarity, response speed)
+Willingness to engage
+Drop-off points
+
+B. Conversation State Logs
+Track how the conversation evolves
+conversation_state_events
+
+id
+timestamp
+conversation_id
+previous_state
+new_state
+trigger          // user_message | system
+
+📌 Research value:
+Friction points
+Where users get stuck
+Flow effectiveness by industry
+
+C. Action / Outcome Logs (VERY IMPORTANT)
+action_events
+
+Examples:
+booking_created
+walk_in_confirmed
+inquiry_submitted
+reminder_opted_in
+human_handoff_triggered
+booking_cancelled
+id
+timestamp
+business_id
+industry_type
+conversation_id
+action_type
+metadata         // service, time, etc
+
+📌 Research value:
+Conversion rates
+Trust → action mapping
+Automation vs human preference
+
+D. AI Decision Logs (Critical for Your Research Topic)
+ai_events
+
+id
+timestamp
+conversation_id
+ai_task          // intent | language | phrasing
+input_summary
+output
+confidence
+fallback_used    // true/false
+
+📌 Research value:
+Trust in AI decisions
+Error rates
+When AI had to defer to rules/humans
+
+E. Performance & Reliability Logs
+system_events
+
+id
+timestamp
+service
+event_type       // error | timeout | retry
+severity
+details
+
+📌 Research value:
+Latency vs user abandonment
+Reliability perception
+
+2️⃣ Where Logging Lives in Your Code
+Central Logger (DO THIS)
+Create one logger used everywhere.
+packages/utils/logger.ts
+
+Features:
+JSON logs
+Async write
+Context-aware (business, conversation)
+Every module imports the same logger.
+
+3️⃣ Logging Flow (End-to-End)
+WhatsApp message received
+   ↓
+Log: message_event (inbound)
+   ↓
+Intent detected
+   ↓
+Log: ai_event
+   ↓
+State changes
+   ↓
+Log: conversation_state_event
+   ↓
+Action happens (booking, inquiry)
+   ↓
+Log: action_event
+   ↓
+Response sent
+   ↓
+Log: message_event (outbound)
+
+This gives you full replayability.
+
+4️⃣ Privacy & Ethics (VERY IMPORTANT FOR RESEARCH)
+You should:
+Hash phone numbers (sha256)
+Never log medical details (clinics)
+Never log payment data
+Separate research exports from production DB
+Add:
+consent_for_research: boolean
+
+Per business or per deployment.
+📌 This will matter for IRB / academic review.
+
+5️⃣ How You’ll Analyze This Later
+Example Research Questions You Can Answer
+Do users trust bots more in Swahili or English?
+Where do users abandon automated flows?
+When do users request humans?
+Does faster response → higher booking completion?
+Industry differences in AI trust
+You’ll be able to run queries like:
+SELECT industry_type, COUNT(*) 
+FROM action_events 
+WHERE action_type = 'booking_created'
+GROUP BY industry_type;
+
+This is real empirical data, not surveys only.
+
+6️⃣ Export Strategy (Simple & Safe)
+For research:
+Nightly export to CSV / Parquet
+Anonymized
+Read-only replica
+Never analyze directly on prod DB.
+
+7️⃣ What NOT to Log
+❌ Full medical conversations
+❌ Payment details
+❌ Personally identifiable free text (beyond hashed IDs)
+❌ Anything you can’t justify in a paper
+
+8️⃣ Why This Is a Big Win for You
+Most startups:
+Either log nothing
+Or log garbage
+You’ll have:
+Product observability
+Business metrics
+Publishable research data
+This is rare.
+

@@ -1,0 +1,210 @@
+🧱 BIASHARA ASSISTANT — FULL FOLDER STRUCTURE (PHASE 1 LOCKED)
+biashara-assistant/
+│
+├── apps/
+│   │
+│   ├── api/                          # Backend (core system)
+│   │   ├── src/
+│   │   │
+│   │   ├── index.ts                  # Entry point
+│   │   ├── server.ts                 # App + middleware bootstrap
+│   │   │
+│   │   ├── whatsapp/                 # Customer-facing WhatsApp logic
+│   │   │   ├── webhook.ts
+│   │   │   ├── parser.ts
+│   │   │   ├── sender.ts
+│   │   │   └── templates.ts
+│   │   │
+│   │   ├── router/                   # Message routing
+│   │   │   └── messageRouter.ts
+│   │   │
+│   │   ├── conversations/            # Conversation engine
+│   │   │   ├── engine.ts
+│   │   │   ├── sessionStore.ts
+│   │   │   ├── stateMachine.ts
+│   │   │   └── responses.ts
+│   │   │
+│   │   ├── flows/                    # Industry flows (Phase 1 only)
+│   │   │   ├── salon.flow.ts
+│   │   │   ├── clinic.flow.ts
+│   │   │   ├── realEstate.flow.ts
+│   │   │   ├── school.flow.ts
+│   │   │   ├── hotel.flow.ts
+│   │   │   └── church.flow.ts
+│   │   │
+│   │   ├── escalation/               # TRUST LAYER (critical)
+│   │   │   ├── escalation.rules.ts
+│   │   │   ├── escalation.service.ts
+│   │   │   ├── takeover.detect.ts
+│   │   │   └── resume.command.ts
+│   │   │
+│   │   ├── notifications/            # OWNER notifications (WhatsApp-first)
+│   │   │   ├── whatsapp.notify.ts
+│   │   │   ├── templates.ts
+│   │   │   └── scheduler.ts           # daily / weekly summaries
+│   │   │
+│   │   ├── bookings/                 # Appointments (salon, clinic)
+│   │   │   ├── booking.service.ts
+│   │   │   ├── availability.ts
+│   │   │   └── reminder.service.ts
+│   │   │
+│   │   ├── onboarding/               # Business setup & provisioning
+│   │   │   ├── setup.form.ts
+│   │   │   ├── provision.business.ts
+│   │   │   └── verify.whatsapp.ts
+│   │   │
+│   │   ├── services/                 # Core domain services
+│   │   │   ├── business.service.ts
+│   │   │   ├── user.service.ts
+│   │   │   └── conversation.service.ts
+│   │   │
+│   │   ├── jobs/                     # Background jobs
+│   │   │   └── reminders.job.ts
+│   │   │
+│   │   ├── middleware/
+│   │   │   ├── auth.ts
+│   │   │   ├── tenant.ts
+│   │   │   └── role.ts
+│   │   │
+│   │   ├── lib/
+│   │   │   ├── env.ts
+│   │   │   ├── logger.ts
+│   │   │   └── crypto.ts
+│   │   │
+│   │   ├── types/
+│   │   │   └── index.ts
+│   │   │
+│   │   └── constants.ts
+│   │
+│   └── package.json
+│
+│
+├── apps/
+│   └── admin/                        # Dashboards
+│       ├── src/
+│       │
+│       ├── tenant/                   # Business dashboards
+│       │   ├── dashboard.tsx
+│       │   ├── conversations.tsx
+│       │   ├── appointments.tsx
+│       │   ├── escalations.tsx
+│       │   ├── settings.tsx
+│       │   └── logs.tsx
+│       │
+│       ├── master/                   # YOUR dashboard
+│       │   ├── businesses.tsx
+│       │   ├── metrics.tsx
+│       │   ├── escalations.tsx
+│       │   └── research.tsx
+│       │
+│       ├── components/
+│       │   ├── Layout.tsx
+│       │   ├── Table.tsx
+│       │   ├── Modal.tsx
+│       │   └── Badge.tsx
+│       │
+│       ├── api/
+│       │   └── client.ts
+│       │
+│       ├── hooks/
+│       │   └── useAuth.ts
+│       │
+│       ├── styles/
+│       └── main.tsx
+│
+│
+├── packages/
+│   │
+│   ├── core/                        # Shared intelligence (non-AI)
+│   │   ├── src/
+│   │   │   ├── intents/
+│   │   │   │   └── detectIntent.ts
+│   │   │   ├── language/
+│   │   │   │   └── detectLanguage.ts
+│   │   │   ├── validation/
+│   │   │   │   └── bookingRules.ts
+│   │   │   └── constants.ts
+│   │   └── package.json
+│   │
+│   ├── ai/                          # AI helpers ONLY
+│   │   ├── src/
+│   │   │   ├── intentAI.ts
+│   │   │   ├── languageAI.ts
+│   │   │   └── promptTemplates.ts
+│   │   └── package.json
+│   │
+│   ├── config/                      # Industry configs
+│   │   ├── industries/
+│   │   │   ├── salon.ts
+│   │   │   ├── clinic.ts
+│   │   │   ├── realEstate.ts
+│   │   │   ├── school.ts
+│   │   │   ├── hotel.ts
+│   │   │   └── church.ts
+│   │   └── features.ts
+│   │
+│   └── utils/                       # Cross-cutting utilities
+│       ├── logger.ts
+│       └── hash.ts
+│
+│
+├── prisma/
+│   ├── schema.prisma                # Multi-tenant DB
+│   └── migrations/
+│
+├── scripts/                         # Research & admin scripts
+│   ├── export.logs.ts
+│   ├── seed.demo.ts
+│   └── cleanup.ts
+│
+├── docs/
+│   ├── phase1-architecture.md
+│   ├── industry-flows.md
+│   ├── escalation-model.md
+│   ├── research-methods.md
+│   └── sales-pitches.md
+│
+├── .env.example
+├── package.json
+└── README.md
+
+
+🔒 THIS STRUCTURE IS PHASE 1 FINAL
+What this structure guarantees
+✅ One AI number per business
+
+
+✅ One personal WhatsApp for escalations
+
+
+✅ One dashboard per business
+
+
+✅ One master dashboard for you
+
+
+✅ Clean human takeover & resume
+
+
+✅ Research-grade logs everywhere
+
+
+What it intentionally excludes
+❌ Campaigns / blasts
+
+
+❌ Contact imports
+
+
+❌ Custom scripts
+
+
+❌ Payments
+
+
+❌ Multi-staff routing
+
+
+Those come later without refactor.
+
+

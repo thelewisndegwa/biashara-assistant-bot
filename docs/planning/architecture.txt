@@ -1,0 +1,282 @@
+🏗️ Biashara Assistant — Multi-Industry Architecture
+🔑 Core Principle
+You are not building 7 bots.
+You are building 1 platform with:
+Shared infrastructure
+Shared conversation engine
+Industry-specific configs, flows, and rules
+
+
+🏗️ BIASHARA ASSISTANT
+Full System Architecture (Phase 1 – Locked)
+
+0️⃣ Core Design Principles (Non-Negotiable)
+Every business is isolated
+WhatsApp is the primary interface
+AI handles speed, humans handle trust
+Escalation must reach the owner immediately
+Dashboards are for visibility, not urgency
+Everything is logged for research
+Keep these in mind — every component exists because of one of these.
+
+1️⃣ Actors in the System
+A. Customer
+Uses regular WhatsApp
+Messages the business’s WhatsApp number
+Never sees “AI”, “system”, or “automation”
+
+B. Business Owner / Staff
+Uses two WhatsApp apps:
+WhatsApp Business → talk to customers
+Personal WhatsApp → receive alerts & reports
+Optionally uses a dashboard for visibility
+
+C. Biashara Assistant Platform (You)
+Hosts AI, logic, logging, dashboards
+Owns no customer-facing WhatsApp numbers
+Manages infrastructure only
+
+2️⃣ WhatsApp Numbers Model (Critical)
+For each business:
+Purpose
+WhatsApp Number
+Customer conversations
+Business WhatsApp number
+Escalations & reports
+Owner personal WhatsApp number
+
+There is:
+❌ no shared AI number
+❌ no central chatbot number
+This preserves ownership & trust.
+
+3️⃣ High-Level Architecture Overview
+Customer
+   ↓
+Business WhatsApp Number
+   ↓
+WhatsApp Cloud API
+   ↓
+Biashara Backend
+   ├─ Conversation Engine
+   ├─ Industry Flow Logic
+   ├─ Escalation Engine
+   ├─ Notification Engine
+   ├─ Logging System
+   ↓
+Responses sent back to Customer
+
+(Parallel)
+Escalations / Reports
+   ↓
+Owner Personal WhatsApp
+
+(Parallel)
+Dashboards
+   ↓
+Business Dashboard
+Master Dashboard (You)
+
+
+4️⃣ Core Backend Components (Deep Dive)
+
+A. WhatsApp Integration Layer
+Purpose: Reliable message transport
+Responsibilities
+Receive inbound messages (webhook)
+Normalize messages (text, language)
+Send outbound messages
+Send template messages (reminders only)
+Important Rule
+This layer has no business logic.
+It only moves messages.
+
+B. Multi-Tenant Business Resolver
+Purpose: Decide which business a message belongs to
+Inputs
+WhatsApp number receiving message
+Outputs
+business_id
+industry_type
+Business configuration
+Escalation contacts
+This ensures:
+clean isolation
+one codebase, many businesses
+
+C. Conversation Engine (State Machine)
+Purpose: Control the interaction flow
+Handles
+Conversation state
+Language (EN / SW)
+Collected inputs
+One-question-at-a-time logic
+Example States
+IDLE
+AWAITING_SERVICE
+AWAITING_TIME
+AWAITING_CONFIRMATION
+HUMAN_REQUIRED
+
+This is what prevents chaotic AI replies.
+
+D. Industry Flow Layer
+Purpose: Apply industry-specific rules
+Each industry defines:
+Allowed actions
+When to escalate
+What can be automated
+Examples
+Salon → auto booking
+Clinic → scheduling only, no diagnosis
+Real estate → lead qualification only
+School → inquiry, no booking
+Hotel → request → staff confirmation
+Church → information & engagement
+Flows are config-driven, not hardcoded.
+
+E. AI Assist Layer (Constrained)
+Purpose: Understand natural language, not decide outcomes
+AI is used ONLY for:
+Intent detection
+Language detection
+Polite phrasing
+AI is NEVER allowed to:
+Confirm bookings
+Escalate by itself
+Resume itself
+Invent policies
+If AI fails → rules win.
+
+F. Escalation Engine (Trust Layer)
+Purpose: Safely hand control to a human
+Triggers
+User asks for human
+Sensitive industry rule
+AI confidence low
+Conflict or ambiguity
+What Happens
+AI pauses itself
+Conversation marked HUMAN_REQUIRED
+Customer is told:
+“I’m connecting you to someone now.”
+Owner is alerted on personal WhatsApp
+AI stays silent until resumed.
+
+G. Notification Engine (WhatsApp-First)
+Purpose: Reach the owner immediately
+Sends messages to:
+Owner personal WhatsApp
+Message Types
+Escalation alerts
+Daily / weekly summaries
+Critical system notices
+Dashboards & email exist — but WhatsApp is priority.
+
+H. Human Takeover Detection
+Purpose: Prevent AI + human conflict
+How it works
+System detects a message sent manually from business WhatsApp
+Flags:
+human_active = true
+
+AI stays silent
+This guarantees:
+no double replies
+no embarrassment
+
+I. AI Resume Mechanism (Explicit Only)
+AI resumes ONLY when told to.
+Supported Methods
+WhatsApp command:
+/resume
+
+Dashboard button: “Resume Assistant”
+No auto-resume in Phase 1.
+
+J. Reminder System (One-to-One Only)
+Purpose: Reduce no-shows
+Supported
+Appointment reminders
+Opt-in only
+Template messages only
+Not Supported
+Campaigns
+Announcements
+Blasts
+
+5️⃣ Dashboards Architecture
+
+A. Business Dashboard (Tenant)
+Purpose: Visibility & control
+Shows:
+Conversations
+Escalated chats
+Appointments / inquiries
+Logs (limited)
+Resume / pause AI
+Edit services & hours
+Not designed for urgency.
+
+B. Master Dashboard (You)
+Purpose: Platform oversight & research
+Shows:
+All businesses
+Message volumes
+Escalation rates
+Errors & uptime
+Research logs
+Export tools
+You never interfere in conversations unless needed.
+
+6️⃣ Logging & Research Layer (First-Class)
+Every meaningful event is logged:
+Messages (in/out)
+Conversation states
+Actions (booked, escalated)
+AI decisions
+Human takeovers
+System errors
+Properties
+Structured
+Timestamped
+Business-scoped
+Anonymized
+This enables:
+academic research
+debugging
+analytics
+
+7️⃣ Onboarding Architecture
+Setup Flow
+Business fills setup form
+Business WhatsApp number verified
+Owner personal WhatsApp saved
+Industry & services configured
+AI goes live
+No dashboards required to start.
+
+8️⃣ What Phase 1 Explicitly Does NOT Do
+❌ Payments
+❌ Campaigns
+❌ Contact imports
+❌ Custom scripts
+❌ Multi-staff routing
+❌ Auto-resume
+❌ CRM features
+This is intentional.
+
+9️⃣ End-to-End Example (Compressed)
+Customer → WhatsApp → AI
+AI answers → logs everything
+Customer asks for human
+AI pauses → owner alerted on personal WhatsApp
+Owner replies in business WhatsApp
+AI stays silent
+Owner sends /resume
+AI resumes
+Dashboard & logs updated
+
+Simple. Predictable. Trustworthy.
+
+
